@@ -10,7 +10,7 @@ internal object TimeFormatValidator : AbstractStringFormatValidator() {
 
   //language=RegExp
   private const val OFFSET_PART = "((Z)|((?<offsetSign>[+-])(?<offsetHours>\\d{2}):(?<offsetMinutes>\\d{2})))"
-  private val timeRegex = Regex("$REQUIRED_TIME_PART(\\.\\d{1,9})?$OFFSET_PART", IGNORE_CASE)
+  private val timeRegex = Regex("$REQUIRED_TIME_PART(\\.\\d+)?$OFFSET_PART", IGNORE_CASE)
 
   override fun validate(value: String): FormatValidationResult {
     val result = timeRegex.matchEntire(value) ?: return FormatValidator.Invalid()
