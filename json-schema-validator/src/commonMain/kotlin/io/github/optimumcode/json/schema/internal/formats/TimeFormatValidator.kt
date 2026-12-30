@@ -33,7 +33,9 @@ internal object TimeFormatValidator : AbstractStringFormatValidator() {
     val offsetHours = result.groups["offsetHours"]?.value?.toInt() ?: 0
     val offsetMinutes = result.groups["offsetMinutes"]?.value?.toInt() ?: 0
 
-    if (hours !in 0..23 || minutes !in 0..59 || offsetHours !in 0..23 || offsetMinutes !in 0..59) {
+    val validTime = hours in 0..23 && minutes in 0..59
+    val validOffset = offsetHours in 0..23 && offsetMinutes in 0..59
+    if (!validTime || !validOffset) {
       return false
     }
     if (seconds != 60) return seconds in 0..59
