@@ -27,6 +27,8 @@ class JsonSchemaDurationFormatValidationTest : FunSpec() {
           "P1M1D",
           "P1M1DT42H10M10S",
           "P1Y1M1D",
+          "P1Y2M",
+          "P1Y2MT3H",
           "P1Y1M1DT42H10M10S",
           "p1y1m1dt42h10m10s",
         ),

@@ -90,6 +90,7 @@ abstract class AbstractComparisonBenchmark {
     val converter = JacksonConverter()
     val loader = DocumentLoader(UriReader(), converter)
     val store = SchemaStore(loader)
+    store.registerDraft7()
     val uri = File(schemaPath).toURI()
     store.register(uri)
     openapiSchema = store.getSchema(uri)

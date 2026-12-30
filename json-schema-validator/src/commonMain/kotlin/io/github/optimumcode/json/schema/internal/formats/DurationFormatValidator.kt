@@ -12,7 +12,7 @@ internal object DurationFormatValidator : AbstractStringFormatValidator() {
   private const val DURATION_TIME_PATTERN = "T(\\d+H(\\d+M(\\d+S)?)?|\\d+M(\\d+S)?|\\d+S)"
 
   //language=RegExp
-  private const val DURATION_DATE_PATTERN = "(\\d+Y(\\d+M(\\d+D))?|\\d+M(\\d+D)?|\\d+D)($DURATION_TIME_PATTERN)?"
+  private const val DURATION_DATE_PATTERN = "(\\d+Y(\\d+M(\\d+D)?)?|\\d+M(\\d+D)?|\\d+D)($DURATION_TIME_PATTERN)?"
 
   private val durationRegex =
     Regex("P($DURATION_DATE_PATTERN|$DURATION_WEEK_PATTERN|$DURATION_TIME_PATTERN)", IGNORE_CASE)

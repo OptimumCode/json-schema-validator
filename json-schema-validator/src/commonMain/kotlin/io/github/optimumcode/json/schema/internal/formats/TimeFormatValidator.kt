@@ -10,7 +10,7 @@ internal object TimeFormatValidator : AbstractStringFormatValidator() {
 
   //language=RegExp
   private const val OFFSET_PART = "((Z)|((?<offsetSign>[+-])(?<offsetHours>\\d{2}):(?<offsetMinutes>\\d{2})))"
-  private val timeRegex = Regex("$REQUIRED_TIME_PART(\\.\\d{1,9})?$OFFSET_PART", IGNORE_CASE)
+  private val timeRegex = Regex("$REQUIRED_TIME_PART(\\.\\d+)?$OFFSET_PART", IGNORE_CASE)
 
   override fun validate(value: String): FormatValidationResult {
     val result = timeRegex.matchEntire(value) ?: return FormatValidator.Invalid()
@@ -33,18 +33,15 @@ internal object TimeFormatValidator : AbstractStringFormatValidator() {
     val offsetHours = result.groups["offsetHours"]?.value?.toInt() ?: 0
     val offsetMinutes = result.groups["offsetMinutes"]?.value?.toInt() ?: 0
 
-    fun normalTime(): Boolean = hours in 0..23 && minutes in 0..59 && seconds in 0..59
-
-    val substituteOffset = offsetSign > 0 && (offsetHours != 0 || offsetMinutes != 0)
-
-    fun leapSecondTime(): Boolean =
-      (if (substituteOffset) hours - offsetHours == 0 else hours + offsetHours == 23) &&
-        (if (substituteOffset) minutes - offsetMinutes == -1 else minutes + offsetMinutes == 59) &&
-        seconds == 60
-
-    val validTime = normalTime() || leapSecondTime()
-
+    val validTime = hours in 0..23 && minutes in 0..59
     val validOffset = offsetHours in 0..23 && offsetMinutes in 0..59
-    return validTime && validOffset
+    if (!validTime || !validOffset) {
+      return false
+    }
+    if (seconds != 60) return seconds in 0..59
+
+    val offset = offsetSign * (offsetHours * 60 + offsetMinutes)
+    val utcMinutes = (hours * 60 + minutes - offset).mod(24 * 60)
+    return utcMinutes == 23 * 60 + 59
   }
 }
